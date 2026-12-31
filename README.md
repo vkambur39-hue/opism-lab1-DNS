@@ -41,7 +41,7 @@
 ### 1.2. Перевірка (після завдання 3)
 <!-- Для URI 1–3: рядки запиту (починаються з ">") і тіло відповіді сервера. -->
 ```text
-root@ns-cs-202-11:/# curl -v '[http://www.cs-202-11.lab/search/orders?q=87&lang=uk#comments](http://www.cs-202-11.lab/search/orders?q=87&lang=uk#comments)'
+root@ns-cs-202-11:/# curl -v 'http://www.cs-202-11.lab/search/orders?q=87&lang=uk#comments'
 * Host www.cs-202-11.lab:80 was resolved.
 * IPv6: (none)
 * IPv4: 10.53.0.80
@@ -67,7 +67,7 @@ query: q=87&lang=uk
 client: 10.53.1.1
 * Connection #0 to host www.cs-202-11.lab left intact
 
-root@ns-cs-202-11:/# curl -v '[http://docs.cs-202-11.lab:80/orders/?q=%D0%BA%D0%B8%D1%97%D0%B2](http://docs.cs-202-11.lab:80/orders/?q=%D0%BA%D0%B8%D1%97%D0%B2)'
+root@ns-cs-202-11:/# curl -v 'http://docs.cs-202-11.lab:80/orders/?q=%D0%BA%D0%B8%D1%97%D0%B2'
 * Host docs.cs-202-11.lab:80 was resolved.
 * IPv6: (none)
 * IPv4: 10.53.0.80
@@ -93,7 +93,7 @@ query: q=%D0%BA%D0%B8%D1%97%D0%B2
 client: 10.53.1.1
 * Connection #0 to host docs.cs-202-11.lab left intact
 
-root@ns-cs-202-11:/# curl -v '[http://user:pass@test.cs-202-11.lab/search#top](http://user:pass@test.cs-202-11.lab/search#top)'
+root@ns-cs-202-11:/# curl -v 'http://user:pass@test.cs-202-11.lab/search#top'
 * Host test.cs-202-11.lab:80 was resolved.
 * IPv6: (none)
 * IPv4: 10.53.0.81
@@ -128,7 +128,7 @@ user:pass
 ```
 URI 4: етап, на якому запит не вдається (пошук імені / TCP / TLS), і рядки виводу, що це підтверджують:
 ```text
-root@ns-cs-202-11:/# curl -v '[https://www.cs-202-11.lab:8443/search/../orders](https://www.cs-202-11.lab:8443/search/../orders)'
+root@ns-cs-202-11:/# curl -v 'https://www.cs-202-11.lab:8443/search/../orders'
 * Host www.cs-202-11.lab:8443 was resolved.
 * IPv6: (none)
 * IPv4: 10.53.0.80
@@ -142,7 +142,7 @@ curl: (7) Failed to connect to www.cs-202-11.lab port 8443 after 1 ms: Couldn't 
 
 Перевірка шляхів:
 ```text
-root@ns-cs-202-11:/# curl -s -v '[http://www.cs-202-11.lab/search/../orders](http://www.cs-202-11.lab/search/../orders)'
+root@ns-cs-202-11:/# curl -s -v 'http://www.cs-202-11.lab/search/../orders'
 * Host www.cs-202-11.lab:80 was resolved.
 * IPv6: (none)
 * IPv4: 10.53.0.80
@@ -168,7 +168,7 @@ query:
 client: 10.53.1.1
 * Connection #0 to host www.cs-202-11.lab left intact
 
-root@ns-cs-202-11:/# curl -s -v --path-as-is '[http://www.cs-202-11.lab/search/../orders](http://www.cs-202-11.lab/search/../orders)'
+root@ns-cs-202-11:/# curl -s -v --path-as-is 'http://www.cs-202-11.lab/search/../orders'
 * Host www.cs-202-11.lab:80 was resolved.
 * IPv6: (none)
 * IPv4: 10.53.0.80
