@@ -1022,6 +1022,30 @@ ns.cs-202-11.lab. admin.cs-202-11.lab. 2026123104 3600 600 86400 40
 ## Фінальний файл зони
 <!-- Повний вміст stand/students/sNN/zone/sNN.lab.zone після завершення роботи. -->
 ```text
+root@ns-cs-202-11:/# cat /lab/zone/cs-202-11.lab.zone
+; Zone cs-202-11.lab — starting version.
+; After every change: increase the serial, then run  zone-reload
+$TTL 75
+@     20 IN SOA ns.cs-202-11.lab. admin.cs-202-11.lab. (
+            2026123104 ; serial
+            3600       ; refresh
+            600        ; retry
+            86400      ; expire
+            40         ; minimum
+        )
+@     IN NS ns.cs-202-11.lab.
+ns    IN A  10.53.1.1
+
+; ---- add records from your variant card below this line ----
+
+www              IN A     10.53.0.81
+docs             IN CNAME www
+mail             IN A     10.53.0.80
+@                IN MX    50 mail
+@                IN TXT   "lab-token=0747b76e"
+test        25   IN A     10.53.0.81
+
+new-pbfbs    IN A     10.53.0.80
 ```
 ## Висновки
 **Що виявилося несподіваним.** Результат, який не збігся з очікуванням, і рядок виводу, де це видно:
