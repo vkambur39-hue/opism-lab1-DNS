@@ -1022,7 +1022,6 @@ ns.cs-202-11.lab. admin.cs-202-11.lab. 2026123104 3600 600 86400 40
 ## Фінальний файл зони
 <!-- Повний вміст stand/students/sNN/zone/sNN.lab.zone після завершення роботи. -->
 ```text
-root@ns-cs-202-11:/# cat /lab/zone/cs-202-11.lab.zone
 ; Zone cs-202-11.lab — starting version.
 ; After every change: increase the serial, then run  zone-reload
 $TTL 75
