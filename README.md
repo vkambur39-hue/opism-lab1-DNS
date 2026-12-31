@@ -757,14 +757,73 @@ server: web-b
 3. Як слід діяти, щоб перенести сервіс на нову адресу, якщо TTL запису становить 86 400 с?
 ## Завдання 5. Негативне кешування
 **Прогноз** (записати до вимірювання). Формула за RFC 2308 і розраховане значення:
+
+Прогноз за RFC 2308: `min(TTL_SOA, minimum_SOA) = min(20, 40) = 20 с`.
+
 Перевірка, що сервер до `zone-reload` повертає `NXDOMAIN`:
 ```text
+root@ns-cs-202-11:/# dig @10.53.1.1 new-pbfbs.cs-202-11.lab +norec
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 new-pbfbs.cs-202-11.lab +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 16875
+;; flags: qr aa; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 8ec20a44b5508b00010000006b3632fc805c5c485c66a93e (good)
+;; QUESTION SECTION:
+;new-pbfbs.cs-202-11.lab.       IN      A
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          20      IN      SOA     ns.cs-202-11.lab. admin.cs-202-11.lab. 2026123103 3600 600 86400 40
+
+;; Query time: 2 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 10:48:28 UTC 2026
+;; MSG SIZE  rcvd: 125
+
 ```
 Запит через resolver-a (крок 3), час `zone-reload` (крок 4), перевірка на сервері (крок 5):
 ```text
+root@ns-cs-202-11:/# date +%T; dig new-pbfbs.cs-202-11.lab
+zone-reload; date +%T
+dig @10.53.1.1 new-pbfbs.cs-202-11.lab +norec +short
+10:49:59
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> new-pbfbs.cs-202-11.lab
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 41691
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;new-pbfbs.cs-202-11.lab.       IN      A
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          20      IN      SOA     ns.cs-202-11.lab. admin.cs-202-11.lab. 2026123103 3600 600 86400 40
+
+;; Query time: 42 msec
+;; SERVER: 10.53.0.53#53(10.53.0.53) (UDP)
+;; WHEN: Thu Dec 31 10:49:59 UTC 2026
+;; MSG SIZE  rcvd: 97
+
+zone cs-202-11.lab/IN: loaded serial 2026123104
+OK
+zone reload queued
+10:49:59
+10.53.0.80
 ```
 Вивід циклу спостереження (перші два рядки, останній рядок з `NXDOMAIN`, перший рядок з `NOERROR`):
 ```text
+root@ns-cs-202-11:/# while true; do echo "$(date +%T) $(dig new-pbfbs.cs-202-11.lab +noall +comments | grep -o 'status: [A-Z]*')"; sleep 2; done
+10:50:39 status: NOERROR
+10:50:41 status: NOERROR
+10:50:43 status: NOERROR
 ```
 | Негативну відповідь закешовано | Запис створено | Ім'я резолвиться через resolver-a | Виміряно, с | Прогноз, с |
 |---|---|---|---|---|
