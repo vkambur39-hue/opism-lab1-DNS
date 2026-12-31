@@ -54,7 +54,154 @@ URI 4: етап, на якому запит не вдається (пошук і
 | `--path-as-is` | | |
 Розбіжності між URI та тим, що отримав сервер, і їх пояснення:
 ## Завдання 2. Проходження ієрархії вручну
-```text
+```
+root@ns-cs-202-11:/# dig @10.53.0.2 ns.cs-202-11.lab A +norec
+dig @10.53.0.3 ns.cs-202-11.lab A +norec
+dig @10.53.1.1 ns.cs-202-11.lab A +norec
+dig ns.cs-202-11.lab A +trace
+dig @10.53.0.3 cs-202-11.lab NS +norec
+dig @10.53.1.1 cs-202-11.lab NS +norec
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.0.2 ns.cs-202-11.lab A +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 10611
+;; flags: qr; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 26fbfa57869b320e010000006b3626bb46a61bbf7c8c9b6e (good)
+;; QUESTION SECTION:
+;ns.cs-202-11.lab.              IN      A
+
+;; AUTHORITY SECTION:
+lab.                    172800  IN      NS      ns1.nic.lab.
+
+;; ADDITIONAL SECTION:
+ns1.nic.lab.            172800  IN      A       10.53.0.3
+
+;; Query time: 79 msec
+;; SERVER: 10.53.0.2#53(10.53.0.2) (UDP)
+;; WHEN: Thu Dec 31 09:56:11 UTC 2026
+;; MSG SIZE  rcvd: 117
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.0.3 ns.cs-202-11.lab A +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 5556
+;; flags: qr; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: d2c1b4af48d0c868010000006b3626bbca434609518a63a0 (good)
+;; QUESTION SECTION:
+;ns.cs-202-11.lab.              IN      A
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          3600    IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+ns.cs-202-11.lab.       3600    IN      A       10.53.1.1
+
+;; Query time: 80 msec
+;; SERVER: 10.53.0.3#53(10.53.0.3) (UDP)
+;; WHEN: Thu Dec 31 09:56:12 UTC 2026
+;; MSG SIZE  rcvd: 103
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 ns.cs-202-11.lab A +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 20130
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 9e4a12942f20655e010000006b3626bc0c377b8024c1b490 (good)
+;; QUESTION SECTION:
+;ns.cs-202-11.lab.              IN      A
+
+;; ANSWER SECTION:
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; Query time: 0 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 09:56:12 UTC 2026
+;; MSG SIZE  rcvd: 103
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> ns.cs-202-11.lab A +trace
+;; global options: +cmd
+.                       85878   IN      NS      a.root-servers.net.
+;; Received 59 bytes from 10.53.0.53#53(10.53.0.53) in 1 ms
+
+lab.                    172800  IN      NS      ns1.nic.lab.
+;; Received 117 bytes from 10.53.0.2#53(a.root-servers.net) in 80 ms
+
+cs-202-11.lab.          3600    IN      NS      ns.cs-202-11.lab.
+;; Received 103 bytes from 10.53.0.3#53(ns1.nic.lab) in 40 ms
+
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+;; Received 103 bytes from 10.53.1.1#53(ns.cs-202-11.lab) in 1 ms
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.0.3 cs-202-11.lab NS +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 10907
+;; flags: qr; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 4d70e91008e846bf010000006b3626bcfbf4ac819f7c4f7d (good)
+;; QUESTION SECTION:
+;cs-202-11.lab.                 IN      NS
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          3600    IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+ns.cs-202-11.lab.       3600    IN      A       10.53.1.1
+
+;; Query time: 40 msec
+;; SERVER: 10.53.0.3#53(10.53.0.3) (UDP)
+;; WHEN: Thu Dec 31 09:56:12 UTC 2026
+;; MSG SIZE  rcvd: 103
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 cs-202-11.lab NS +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 44739
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: f95e31a84a44d99d010000006b3626bc71c7cf0a8a32ac87 (good)
+;; QUESTION SECTION:
+;cs-202-11.lab.                 IN      NS
+
+;; ANSWER SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; Query time: 1 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 09:56:12 UTC 2026
+;; MSG SIZE  rcvd: 103
+
 ```
 | Сервер | status | flags | ANSWER | AUTHORITY | ADDITIONAL |
 |---|---|---|---|---|---|
