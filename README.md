@@ -41,18 +41,169 @@
 ### 1.2. Перевірка (після завдання 3)
 <!-- Для URI 1–3: рядки запиту (починаються з ">") і тіло відповіді сервера. -->
 ```text
+root@ns-cs-202-11:/# curl -v '[http://www.cs-202-11.lab/search/orders?q=87&lang=uk#comments](http://www.cs-202-11.lab/search/orders?q=87&lang=uk#comments)'
+* Host www.cs-202-11.lab:80 was resolved.
+* IPv6: (none)
+* IPv4: 10.53.0.80
+*   Trying 10.53.0.80:80...
+* Connected to www.cs-202-11.lab (10.53.0.80) port 80
+> GET /search/orders?q=87&lang=uk HTTP/1.1
+> Host: www.cs-202-11.lab
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< Server: nginx/1.24.0 (Ubuntu)
+< Date: Thu, 31 Dec 2026 10:20:13 GMT
+< Content-Type: text/plain
+< Content-Length: 138
+< Connection: keep-alive
+
+server: web-a
+Host: www.cs-202-11.lab
+request URI: /search/orders?q=87&lang=uk
+path: /search/orders
+query: q=87&lang=uk
+client: 10.53.1.1
+* Connection #0 to host www.cs-202-11.lab left intact
+
+root@ns-cs-202-11:/# curl -v '[http://docs.cs-202-11.lab:80/orders/?q=%D0%BA%D0%B8%D1%97%D0%B2](http://docs.cs-202-11.lab:80/orders/?q=%D0%BA%D0%B8%D1%97%D0%B2)'
+* Host docs.cs-202-11.lab:80 was resolved.
+* IPv6: (none)
+* IPv4: 10.53.0.80
+*   Trying 10.53.0.80:80...
+* Connected to docs.cs-202-11.lab (10.53.0.80) port 80
+> GET /orders/?q=%D0%BA%D0%B8%D1%97%D0%B2 HTTP/1.1
+> Host: docs.cs-202-11.lab
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< Server: nginx/1.24.0 (Ubuntu)
+< Date: Thu, 31 Dec 2026 10:20:13 GMT
+< Content-Type: text/plain
+< Content-Length: 155
+< Connection: keep-alive
+
+server: web-a
+Host: docs.cs-202-11.lab
+request URI: /orders/?q=%D0%BA%D0%B8%D1%97%D0%B2
+path: /orders/
+query: q=%D0%BA%D0%B8%D1%97%D0%B2
+client: 10.53.1.1
+* Connection #0 to host docs.cs-202-11.lab left intact
+
+root@ns-cs-202-11:/# curl -v '[http://user:pass@test.cs-202-11.lab/search#top](http://user:pass@test.cs-202-11.lab/search#top)'
+* Host test.cs-202-11.lab:80 was resolved.
+* IPv6: (none)
+* IPv4: 10.53.0.81
+*   Trying 10.53.0.81:80...
+* Connected to test.cs-202-11.lab (10.53.0.81) port 80
+* Server auth using Basic with user 'user'
+> GET /search HTTP/1.1
+> Host: test.cs-202-11.lab
+> Authorization: Basic dXNlcjpwYXNz
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< Server: nginx/1.24.0 (Ubuntu)
+< Date: Thu, 31 Dec 2026 10:20:13 GMT
+< Content-Type: text/plain
+< Content-Length: 100
+< Connection: keep-alive
+
+server: web-b
+Host: test.cs-202-11.lab
+request URI: /search
+path: /search
+query:
+client: 10.53.1.1
+* Connection #0 to host test.cs-202-11.lab left intact
 ```
 Значення заголовка `Authorization` і результат декодування:
 ```text
+Authorization: Basic dXNlcjpwYXNz
+user:pass
 ```
 URI 4: етап, на якому запит не вдається (пошук імені / TCP / TLS), і рядки виводу, що це підтверджують:
 ```text
+root@ns-cs-202-11:/# curl -v '[https://www.cs-202-11.lab:8443/search/../orders](https://www.cs-202-11.lab:8443/search/../orders)'
+* Host www.cs-202-11.lab:8443 was resolved.
+* IPv6: (none)
+* IPv4: 10.53.0.80
+*   Trying 10.53.0.80:8443...
+* connect to 10.53.0.80 port 8443 from 10.53.1.1 port 40236 failed: Connection refused
+* Failed to connect to www.cs-202-11.lab port 8443 after 1 ms: Couldn't connect to server
+* Closing connection
+curl: (7) Failed to connect to www.cs-202-11.lab port 8443 after 1 ms: Couldn't connect to server
 ```
+Помилка виникає на етапі встановлення TCP-з'єднання (транспортний рівень): DNS-ім'я успішно розв'язалося (`IPv4: 10.53.0.80`), але підключення до порту `8443` відхилено (`Connection refused`), тому до TLS-рукостискання справа не доходить.
+
+Перевірка шляхів:
+```text
+root@ns-cs-202-11:/# curl -s -v '[http://www.cs-202-11.lab/search/../orders](http://www.cs-202-11.lab/search/../orders)'
+* Host www.cs-202-11.lab:80 was resolved.
+* IPv6: (none)
+* IPv4: 10.53.0.80
+*   Trying 10.53.0.80:80...
+* Connected to www.cs-202-11.lab (10.53.0.80) port 80
+> GET /orders HTTP/1.1
+> Host: www.cs-202-11.lab
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< Server: nginx/1.24.0 (Ubuntu)
+< Date: Thu, 31 Dec 2026 10:20:13 GMT
+< Content-Type: text/plain
+< Content-Length: 99
+< Connection: keep-alive
+
+server: web-a
+Host: www.cs-202-11.lab
+request URI: /orders
+path: /orders
+query:
+client: 10.53.1.1
+* Connection #0 to host www.cs-202-11.lab left intact
+
+root@ns-cs-202-11:/# curl -s -v --path-as-is '[http://www.cs-202-11.lab/search/../orders](http://www.cs-202-11.lab/search/../orders)'
+* Host www.cs-202-11.lab:80 was resolved.
+* IPv6: (none)
+* IPv4: 10.53.0.80
+*   Trying 10.53.0.80:80...
+* Connected to www.cs-202-11.lab (10.53.0.80) port 80
+> GET /search/../orders HTTP/1.1
+> Host: www.cs-202-11.lab
+> User-Agent: curl/8.5.0
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< Server: nginx/1.24.0 (Ubuntu)
+< Date: Thu, 31 Dec 2026 10:20:13 GMT
+< Content-Type: text/plain
+< Content-Length: 109
+< Connection: keep-alive
+
+server: web-a
+Host: www.cs-202-11.lab
+request URI: /search/../orders
+path: /orders
+query:
+client: 10.53.1.1
+* Connection #0 to host www.cs-202-11.lab left intact
+```
+
 | Запит | `request URI`, отриманий сервером | `path`, отриманий сервером |
 |---|---|---|
-| звичайний | | |
-| `--path-as-is` | | |
+| звичайний |`/orders` |`/orders` |
+| `--path-as-is` |`/search/../orders` |`/orders` |
+
 Розбіжності між URI та тим, що отримав сервер, і їх пояснення:
+
+У звичайному запиті `curl` нормалізує шлях на стороні клієнта ще до відправлення HTTP-запиту, тому сервер отримує `GET /orders` та `path: /orders`. З прапорцем `--path-as-is` клієнт надсилає сирий `request URI` (`/search/../orders`), а `nginx` усередині нормалізує перехід `/../` і повертає `path: /orders`. Фрагменти (`#comments`, `#top`) у жодному запиті в мережу не передаються.
+
 ## Завдання 2. Проходження ієрархії вручну
 ```
 root@ns-cs-202-11:/# dig @10.53.0.2 ns.cs-202-11.lab A +norec
