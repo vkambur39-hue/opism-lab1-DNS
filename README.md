@@ -217,10 +217,205 @@ ns.cs-202-11.lab.       75      IN      A       10.53.1.1
 2. Для чого у відповіді TLD присутній запис у секції ADDITIONAL і що сталося б, якби його не було?
 3. Яка з двох копій запису NS є авторитативною і чому?
 ## Завдання 3. Заповнення власної зони
-Вивід `zone-reload`:
-```text
+Вивід `zone-reload` та 6 запитів до сервера:
 ```
-<!-- Шість запитів до 10.53.1.1 з +norec, по одному на кожен рядок таблиці картки. -->
+root@ns-cs-202-11:/# cat /lab/zone/cs-202-11.lab.zone
+zone-edit
+; Zone cs-202-11.lab — starting version.
+; After every change: increase the serial, then run  zone-reload
+$TTL 75
+@     20 IN SOA ns.cs-202-11.lab. admin.cs-202-11.lab. (
+            2026123101 ; serial
+            3600       ; refresh
+            600        ; retry
+            86400      ; expire
+            40         ; minimum
+        )
+@     IN NS ns.cs-202-11.lab.
+ns    IN A  10.53.1.1
+
+; ---- add records from your variant card below this line ----
+root@ns-cs-202-11:/# zone-reload
+dig @10.53.1.1 www.cs-202-11.lab A +norec
+dig @10.53.1.1 docs.cs-202-11.lab CNAME +norec
+dig @10.53.1.1 mail.cs-202-11.lab A +norec
+dig @10.53.1.1 cs-202-11.lab MX +norec
+dig @10.53.1.1 cs-202-11.lab TXT +norec
+dig @10.53.1.1 test.cs-202-11.lab A +norec
+zone cs-202-11.lab/IN: loaded serial 2026123102
+OK
+zone reload queued
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 www.cs-202-11.lab A +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 42411
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: f36745c99588f92f010000006b36294f7e4e476f1cd15c8a (good)
+;; QUESTION SECTION:
+;www.cs-202-11.lab.             IN      A
+
+;; ANSWER SECTION:
+www.cs-202-11.lab.      75      IN      A       10.53.0.80
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; Query time: 2 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 10:07:11 UTC 2026
+;; MSG SIZE  rcvd: 123
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 docs.cs-202-11.lab CNAME +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 10434
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 34fcdbfd82ff585c010000006b36294f0de5b010d0719b89 (good)
+;; QUESTION SECTION:
+;docs.cs-202-11.lab.            IN      CNAME
+
+;; ANSWER SECTION:
+docs.cs-202-11.lab.     75      IN      CNAME   www.cs-202-11.lab.
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; Query time: 0 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 10:07:11 UTC 2026
+;; MSG SIZE  rcvd: 126
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 mail.cs-202-11.lab A +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 43122
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 74d8f2a3c81f0947010000006b36294fc8f91af72201e4fd (good)
+;; QUESTION SECTION:
+;mail.cs-202-11.lab.            IN      A
+
+;; ANSWER SECTION:
+mail.cs-202-11.lab.     75      IN      A       10.53.0.80
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; Query time: 0 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 10:07:11 UTC 2026
+;; MSG SIZE  rcvd: 124
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 cs-202-11.lab MX +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 9482
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 3
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 73e5e7ef39d024b5010000006b36294fda11bd6b88397cc4 (good)
+;; QUESTION SECTION:
+;cs-202-11.lab.                 IN      MX
+
+;; ANSWER SECTION:
+cs-202-11.lab.          75      IN      MX      50 mail.cs-202-11.lab.
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+mail.cs-202-11.lab.     75      IN      A       10.53.0.80
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; Query time: 1 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 10:07:11 UTC 2026
+;; MSG SIZE  rcvd: 140
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 cs-202-11.lab TXT +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 59341
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: a352fe35a32ea726010000006b36294fa4d52d2765547ec4 (good)
+;; QUESTION SECTION:
+;cs-202-11.lab.                 IN      TXT
+
+;; ANSWER SECTION:
+cs-202-11.lab.          75      IN      TXT     "lab-token=0747b76e"
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; Query time: 0 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 10:07:11 UTC 2026
+;; MSG SIZE  rcvd: 134
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 test.cs-202-11.lab A +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52769
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: ad1cd038bf1d15da010000006b36294f025943ff844d1c78 (good)
+;; QUESTION SECTION:
+;test.cs-202-11.lab.            IN      A
+
+;; ANSWER SECTION:
+test.cs-202-11.lab.     25      IN      A       10.53.0.81
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; Query time: 0 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 10:07:11 UTC 2026
+;; MSG SIZE  rcvd: 124
+
+```
+
 | Запис | status | Прапорець `aa` | Значення в ANSWER | TTL | Відповідає картці (так/ні) |
 |---|---|---|---|---|---|
 | `www` A | | | | | |
@@ -229,8 +424,112 @@ ns.cs-202-11.lab.       75      IN      A       10.53.1.1
 | `@` MX | | | | | |
 | `@` TXT | | | | | |
 | другий хост A | | | | | |
+
 Порівняння відповідей резолвера та власного сервера:
-```text
+```
+root@ns-cs-202-11:/# dig docs.cs-202-11.lab
+dig @10.53.1.1 docs.cs-202-11.lab +norec
+dig cs-202-11.lab MX
+dig @10.53.1.1 cs-202-11.lab MX +norec
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> docs.cs-202-11.lab
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64624
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;docs.cs-202-11.lab.            IN      A
+
+;; ANSWER SECTION:
+docs.cs-202-11.lab.     75      IN      CNAME   www.cs-202-11.lab.
+www.cs-202-11.lab.      75      IN      A       10.53.0.80
+
+;; Query time: 42 msec
+;; SERVER: 10.53.0.53#53(10.53.0.53) (UDP)
+;; WHEN: Thu Dec 31 10:11:12 UTC 2026
+;; MSG SIZE  rcvd: 81
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 docs.cs-202-11.lab +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2582
+;; flags: qr aa; QUERY: 1, ANSWER: 2, AUTHORITY: 1, ADDITIONAL: 2
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 697f01dfbfe45c53010000006b362a40e6205f0b3787a7a3 (good)
+;; QUESTION SECTION:
+;docs.cs-202-11.lab.            IN      A
+
+;; ANSWER SECTION:
+docs.cs-202-11.lab.     75      IN      CNAME   www.cs-202-11.lab.
+www.cs-202-11.lab.      75      IN      A       10.53.0.80
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; Query time: 1 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 10:11:12 UTC 2026
+;; MSG SIZE  rcvd: 142
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> cs-202-11.lab MX
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 17483
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;cs-202-11.lab.                 IN      MX
+
+;; ANSWER SECTION:
+cs-202-11.lab.          75      IN      MX      50 mail.cs-202-11.lab.
+
+;; Query time: 0 msec
+;; SERVER: 10.53.0.53#53(10.53.0.53) (UDP)
+;; WHEN: Thu Dec 31 10:11:12 UTC 2026
+;; MSG SIZE  rcvd: 63
+
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> @10.53.1.1 cs-202-11.lab MX +norec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27743
+;; flags: qr aa; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 3
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: d8a6c690ad6f750a010000006b362a40fde7664bc78c2627 (good)
+;; QUESTION SECTION:
+;cs-202-11.lab.                 IN      MX
+
+;; ANSWER SECTION:
+cs-202-11.lab.          75      IN      MX      50 mail.cs-202-11.lab.
+
+;; AUTHORITY SECTION:
+cs-202-11.lab.          75      IN      NS      ns.cs-202-11.lab.
+
+;; ADDITIONAL SECTION:
+mail.cs-202-11.lab.     75      IN      A       10.53.0.80
+ns.cs-202-11.lab.       75      IN      A       10.53.1.1
+
+;; Query time: 1 msec
+;; SERVER: 10.53.1.1#53(10.53.1.1) (UDP)
+;; WHEN: Thu Dec 31 10:11:12 UTC 2026
+;; MSG SIZE  rcvd: 140
+
 ```
 | Запит | flags | ANSWER (кількість, типи) | AUTHORITY (кількість, типи) | ADDITIONAL (кількість, типи) | TTL |
 |---|---|---|---|---|---|
@@ -238,9 +537,20 @@ ns.cs-202-11.lab.       75      IN      A       10.53.1.1
 | псевдонім через 10.53.1.1 | | | | | |
 | MX через resolver-a | | | | | |
 | MX через 10.53.1.1 | | | | | |
+
 Пояснення відмінностей:
+
 Повідомлення `zone-check` після тимчасового додавання `@ IN CNAME www`:
-```text
+```
+root@ns-cs-202-11:/# zone-edit
+root@ns-cs-202-11:/# zone-check
+dns_master_load: /lab/zone/cs-202-11.lab.zone:23: cs-202-11.lab: CNAME and other data
+zone cs-202-11.lab/IN: loading from master file /lab/zone/cs-202-11.lab.zone failed: CNAME and other data
+zone cs-202-11.lab/IN: not loaded due to errors.
+root@ns-cs-202-11:/# zone-edit
+root@ns-cs-202-11:/# zone-check
+zone cs-202-11.lab/IN: loaded serial 2026123102
+OK
 ```
 1. Який TTL має кожен запис зони і звідки це значення взято?
 2. Скільки записів містить секція ANSWER у відповіді на запит псевдоніма і чому?
